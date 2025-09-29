@@ -1,23 +1,23 @@
 import React, { useState } from 'react';
 
 function LoginForm({ onLogin, onSwitchToRegister }) {
-    const [usernameOrEmail, setUsernameOrEmail] = useState('');
+    const [usernameOrEmail, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        onLogin({ usernameOrEmail, password });
+        onLogin({Email, password });
     };
 
     return (
         <form onSubmit={handleSubmit}>
             <div className="input-group">
-                <label htmlFor="login-email"> Email</label>
+                <label htmlFor="login-email">Email</label>
                 <input
                     type="text"
                     id="login-email"
-                    name="Email"
-                    placeholder="Enter your      email"
+                    name="usernameOrEmail"
+                    placeholder="Enter your email"
                     value={usernameOrEmail}
                     onChange={(e) => setEmail(e.target.value)}
                     required
